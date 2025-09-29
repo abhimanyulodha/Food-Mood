@@ -210,7 +210,7 @@
             font-size: clamp(1.2rem, 5.5vw, 2.75rem);
             transition: all 0.3s var(--ease-smooth);
             background: #FEFBF6;
-            border: 1px solid rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(88, 80, 67, 0.1); /* <--- FIX APPLIED HERE */
             position: relative;
             overflow: hidden;
         }
@@ -590,7 +590,7 @@
     <div id="rules-modal" class="modal fixed inset-0 bg-black/60 flex items-center justify-center p-4 opacity-0 invisible z-50 backdrop-blur-sm">
         <div class="modal-content w-full max-w-lg themed-modal p-6 transform scale-95 -translate-y-4">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-3xl font-bold" style="font-family: 'Pacifico', cursive; color: var(--accent);">How to Play Alloha - Food Mood</h2>
+                <h2 class="text-3xl font-bold" style="font-family: 'Pacifico', cursive; color: var(--accent);">How to Play Alloha - Cacti Cacti</h2>
                 <button id="close-rules-btn" class="w-10 h-10 rounded-full text-xl flex items-center justify-center font-bold">×</button>
             </div>
             <div class="space-y-4 text-sm max-h-[70vh] overflow-y-auto pr-2" style="color: var(--text-secondary)">
@@ -651,17 +651,17 @@
         
         class Game {
             constructor() {
-                this.FOOD_SYMBOLS = { 'Burger': '🍔', 'Cake': '🍰', 'Pretzel': '🥨', 'Pizza': '🍕', 'Dumpling': '🥟', 'Popcorn': '🍿' };
+                this.DESERT_SYMBOLS = { 'Hut': '🛖', 'Cactus': '🌵', 'Rock': '🪨', 'Sun': '🌞', 'PalmTree': '🌴', 'Snake': '🐍' };
                 this.SPECIAL_SYMBOLS = { 'WILD': '💎', 'CURSED': '☠️' };
-                this.SYMBOLS = Object.values(this.FOOD_SYMBOLS);
+                this.SYMBOLS = Object.values(this.DESERT_SYMBOLS);
                 this.SYMBOL_COLORS = { 
-                    '🍔': 'text-orange-500',
-                    '🍰': 'text-pink-400',
-                    '🥨': 'text-yellow-700',
-                    '🍕': 'text-red-500',
-                    '🥟': 'text-amber-300',
-                    '🍿': 'text-red-400',
-                    '💎': 'text-cyan-500'
+                    '🛖': 'text-amber-700',
+                    '🌵': 'text-green-600',
+                    '🪨': 'text-gray-500',
+                    '🌞': 'text-yellow-400',
+                    '🌴': 'text-lime-700',
+                    '🐍': 'text-green-700',
+                    '💎': 'text-sky-500'
                 };
                 this.SCORING_RULES = { 7: 20, 6: 14, 5: 10, 4: 8, 3: 3 };
                 this.GRID_SIZE = 7; this.MAX_TURNS = 24; this.CROSS_MULTIPLIER = 2; this.LINE_DEATH_PENALTY = -5; this.CROSS_DEATH_PENALTY = -10; this.STUCK_BLOCK_PENALTY = -1; this.MIN_SEQUENCE_LENGTH = 3;
@@ -700,7 +700,7 @@
                 this.gameStateManager = new GameState();
                 this.gridData = Array(this.GRID_SIZE).fill(null).map(() => Array(this.GRID_SIZE).fill(null));
                 this.currentRoll = []; this.firstPlacementCell = null; this.turnCount = 0; this.stuckBlocks = new Set();
-                this.highScore = parseInt(localStorage.getItem('foodMoodHighScore')) || 0;
+                this.highScore = parseInt(localStorage.getItem('cactiCactiHighScore')) || 0;
                 this.hasSuperpowerBeenUsed = false; this.activeSuperpower = null; this.lastGameState = null; this.cellToExchange = null; this.currentTotalScore = 0;
                 this.cursedBlockTurn = Math.floor(Math.random() * 8) + 5;
                 this.wildcardTurn = Math.floor(Math.random() * 8) + 15;
@@ -907,7 +907,7 @@
                 const selector = document.createElement('div'); selector.className = 'grid grid-cols-3 gap-2 lg:gap-4';
                 this.SYMBOLS.forEach((symbol) => {
                     const btn = document.createElement('button');
-                    btn.className = `symbol-selector-btn aspect-square rounded-xl text-4xl lg:text-5xl hover:bg-red-100/50 ${this.SYMBOL_COLORS[symbol] || ''} flex items-center justify-center`;
+                    btn.className = `symbol-selector-btn aspect-square rounded-xl text-4xl lg:text-5xl hover:bg-orange-100/50 ${this.SYMBOL_COLORS[symbol] || ''} flex items-center justify-center`;
                     btn.textContent = symbol;
                     btn.onclick = () => this.handleSymbolSelect(symbol);
                     btn.onmouseenter = () => this.audioPlay('hover');
